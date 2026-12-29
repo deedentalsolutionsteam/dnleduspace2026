@@ -1,0 +1,38 @@
+<?php
+// =============================================================================
+// UMP | Dental CAx Technology - Course Portal
+// Cấu hình kết nối cơ sở dữ liệu
+// Sao chép file này thành config.php và điền thông tin thực tế
+// =============================================================================
+
+if (!defined('APP_ROOT')) {
+    define('APP_ROOT', dirname(__FILE__));
+}
+
+// Kết nối cơ sở dữ liệu
+define('DB_HOST', 'localhost');          // Hostname MySQL (ví dụ: sql309.infinityfree.com)
+define('DB_NAME', 'dental_cax');         // Tên cơ sở dữ liệu
+define('DB_USER', 'root');               // Tên người dùng MySQL
+define('DB_PASS', '');                   // Mật khẩu MySQL
+define('DB_CHARSET', 'utf8mb4');
+
+// URL cơ sở của ứng dụng
+define('BASE_URL', 'http://localhost/dnleduspace2026');
+
+// Tên ứng dụng
+define('APP_NAME', 'UMP | Dental CAx Technology');
+
+// Chế độ hoạt động: 'A' = PHP+MySQL (InfinityFree), 'B' = Node.js/Render qua IntegrationFactory
+define('APP_MODE', 'A');
+
+// Kích thước file upload tối đa (byte) - 10MB
+define('MAX_UPLOAD_SIZE', 10 * 1024 * 1024);
+
+// Thư mục lưu log
+define('LOG_DIR', APP_ROOT . '/logs');
+
+// Bật/tắt hiển thị lỗi (development: true, production: false)
+define('DEBUG_MODE', false);
+
+// Múi giờ
+date_default_timezone_set('Asia/Ho_Chi_Minh');

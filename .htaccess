@@ -1,0 +1,52 @@
+# =============================================================================
+# UMP | Dental CAx Technology - Course Portal
+# Cấu hình Apache cho InfinityFree
+# =============================================================================
+
+# Bật UTF-8
+AddDefaultCharset utf-8
+
+# Chặn truy cập trực tiếp vào các file nhạy cảm
+<FilesMatch "^(config\.php|setup\.sql|db\.php|functions\.php|\.htaccess)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Chặn truy cập thư mục logs
+<Directory "logs">
+    Order allow,deny
+    Deny from all
+</Directory>
+
+# Chặn việc liệt kê thư mục
+Options -Indexes
+
+# Tùy chỉnh trang lỗi
+ErrorDocument 403 /index.php?error=403
+ErrorDocument 404 /index.php?error=404
+ErrorDocument 500 /index.php?error=500
+
+# Giới hạn kích thước upload (nếu được phép)
+<IfModule mod_php5.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 30
+</IfModule>
+
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 30
+</IfModule>
+
+<IfModule mod_php8.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 30
+</IfModule>
+
+# Bảo vệ các file cấu hình
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
