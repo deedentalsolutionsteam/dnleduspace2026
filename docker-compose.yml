@@ -1,0 +1,90 @@
+# =============================================================================
+# UMP | Dental CAx Technology - Course Portal
+# Docker Compose - Môi trường phát triển local
+# Dịch vụ: PHP 8.2 + Apache, MySQL 8.0, phpMyAdmin
+# =============================================================================
+
+version: '3.8'
+
+services:
+  # -----------------------------------------------------
+  # Web Server: PHP 8.2 + Apache
+  # -----------------------------------------------------
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dental-cax-web
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./logs:/var/www/html/logs
+      - ./uploads:/var/www/html/uploads
+    depends_on:
+      - db
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html
+    networks:
+      - dental-cax-network
+    restart: unless-stopped
+
+  # -----------------------------------------------------
+  # Database: MySQL 8.0
+  # -----------------------------------------------------
+  db:
+    image: mysql:8.0
+    container_name: dental-cax-db
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: dental_cax
+      MYSQL_USER: dental_user
+      MYSQL_PASSWORD: dental_pass
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - dental-cax-db-data:/var/lib/mysql
+      - ./setup.sql:/docker-entrypoint-initdb.d/setup.sql
+    command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - dental-cax-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # -----------------------------------------------------
+  # phpMyAdmin - Quản trị cơ sở dữ liệu qua web
+  # -----------------------------------------------------
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: dental-cax-phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: root
+      PMA_ARBITRARY: 1
+      TZ: Asia/Ho_Chi_Minh
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - dental-cax-network
+    restart: unless-stopped
+
+# -----------------------------------------------------
+# Networks & Volumes
+# -----------------------------------------------------
+networks:
+  dental-cax-network:
+    driver: bridge
+
+volumes:
+  dental-cax-db-data:

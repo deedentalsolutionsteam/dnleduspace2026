@@ -1,0 +1,42 @@
+# =============================================================================
+# .gitignore - UMP | Dental CAx Technology - Course Portal
+# =============================================================================
+
+# Docker
+Dockerfile.dockerfile
+docker-compose.override.yml
+
+# Git
+.git/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs (quản lý bởi Docker volume)
+logs/
+logs/*.log
+
+# Uploads (quản lý bởi Docker volume)
+uploads/
+!uploads/.gitkeep
+
+# Config local (sao chép từ config.php.example)
+config.php
+
+# Cache
+*.log
+cache/
+temp/
+
+# PHP
+vendor/
+composer.lock

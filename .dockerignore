@@ -1,0 +1,33 @@
+# =============================================================================
+# .dockerignore - Các file/thư mục không được copy vào Docker image
+# =============================================================================
+
+# Git
+.git/
+.gitignore
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs (được quản lý bởi volume)
+logs/
+
+# Uploads (được quản lý bởi volume)
+uploads/*.*
+
+# Cache
+*.log
+cache/
+temp/
+
+# Config local (sao chép từ config.php.example)
+config.php
